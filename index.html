@@ -427,6 +427,9 @@ body.hc .glass,body.hc .glass-card{background:#000!important;border:2px solid #f
 #tourTip{position:fixed;max-width:340px;transition:top .3s,left .3s}
 .layout-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(148,163,184,.12)}
 .layout-item button{width:28px;height:28px;border-radius:8px;background:rgba(148,163,184,.25);font-size:11px}
+.thd{display:grid;grid-template-columns:.8fr 1.6fr 1fr;gap:6px;border-radius:14px}
+.thd select{padding-left:10px;padding-right:22px;min-width:0}
+.thd.inp-err select{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.22)!important}
 #printHost{display:none}
 @page{size:A4;margin:14mm}
 @media print{
@@ -603,9 +606,9 @@ body.hc .glass,body.hc .glass-card{background:#000!important;border:2px solid #f
           <p id="phoneHint" class="field-hint text-slate-500">พิมพ์ได้ทั้ง 0-9 และ ๐-๙ (ระบบแปลงอัตโนมัติ)</p>
         </div>
 
-        <div class="col-span-6 md:col-span-2">
-          <label class="lbl" for="birthDate">วันเกิด</label>
-          <input id="birthDate" name="birthDate" type="date" class="inp">
+        <div class="col-span-6 lg:col-span-3">
+          <label class="lbl" for="birthDate">วันเกิด (พ.ศ.)</label>
+          <input id="birthDate" name="birthDate" type="hidden">
         </div>
         <div class="col-span-3 md:col-span-2">
           <label class="lbl" for="age">อายุ (ปี)</label>
@@ -640,7 +643,9 @@ body.hc .glass,body.hc .glass-card{background:#000!important;border:2px solid #f
         <div><label class="lbl" for="province">จังหวัด <span class="text-red-500">*</span></label><select id="province" class="inp" onchange="Geo.fillAmphoe()"><option value="">เลือกจังหวัด</option></select></div>
         <div><label class="lbl" for="amphoe">อำเภอ/เขต <span class="text-red-500">*</span></label><select id="amphoe" class="inp" onchange="Geo.fillTambon()"><option value="">เลือกอำเภอ</option></select></div>
         <div><label class="lbl" for="tambon">ตำบล/แขวง <span class="text-red-500">*</span></label><select id="tambon" class="inp" onchange="Geo.fillZip()"><option value="">เลือกตำบล</option></select></div>
-        <div class="md:col-span-2"><label class="lbl" for="address">ที่อยู่ (บ้านเลขที่ หมู่ ซอย ถนน)</label><input id="address" class="inp" type="text" autocomplete="street-address" placeholder="เช่น 12/3 หมู่ 4 ซอยสุขใจ"></div>
+        <div><label class="lbl" for="moo">หมู่ที่</label><input id="moo" class="inp font-mono" type="text" inputmode="numeric" maxlength="3" list="mooList" autocomplete="off" placeholder="เลือก/พิมพ์ เช่น 4"><datalist id="mooList"></datalist><p id="mooHint" class="field-hint text-slate-500"></p></div>
+        <div class="md:col-span-2"><label class="lbl" for="village">ชื่อหมู่บ้าน/ชุมชน</label><input id="village" class="inp" type="text" maxlength="100" list="villageList" autocomplete="off" placeholder="เลือกตามหมู่ที่ หรือพิมพ์เอง"><datalist id="villageList"></datalist></div>
+        <div class="md:col-span-2"><label class="lbl" for="address">ที่อยู่ (บ้านเลขที่ ซอย ถนน)</label><input id="address" class="inp" type="text" autocomplete="street-address" placeholder="เช่น 12/3 ซอยสุขใจ"></div>
         <div><label class="lbl" for="zipcode">รหัสไปรษณีย์</label><input id="zipcode" class="inp font-mono" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="10200"></div>
       </div>
 
@@ -658,7 +663,7 @@ body.hc .glass,body.hc .glass-card{background:#000!important;border:2px solid #f
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
         <div><label class="lbl" for="disasterType">ประเภทภัยพิบัติ <span class="text-red-500">*</span></label>
           <select id="disasterType" class="inp"><option value="">เลือกประเภทภัย</option><option>อุทกภัย</option><option>วาตภัย</option><option>อัคคีภัย</option><option>ภัยแล้ง</option><option>ดินโคลนถล่ม</option><option>แผ่นดินไหว</option><option>ภัยหนาว</option><option>อื่นๆ</option></select></div>
-        <div><label class="lbl" for="incidentDate">วันที่เกิดเหตุ <span class="text-red-500">*</span></label><input id="incidentDate" type="date" class="inp"></div>
+        <div><label class="lbl" for="incidentDate">วันที่เกิดเหตุ (พ.ศ.) <span class="text-red-500">*</span></label><input id="incidentDate" type="hidden"></div>
         <div><label class="lbl" for="damageLevel">ระดับความเสียหาย <span class="text-red-500">*</span></label>
           <select id="damageLevel" class="inp"><option value="">เลือกระดับ</option><option>เล็กน้อย</option><option>ปานกลาง</option><option>รุนแรง</option><option>เสียหายทั้งหมด</option></select></div>
       </div>
@@ -1175,7 +1180,7 @@ body.hc .glass,body.hc .glass-card{background:#000!important;border:2px solid #f
 
 <script>
 /* A) CONFIG */
-const API_URL = 'https://script.google.com/macros/s/AKfycbzkYhP2_ZT_kLT2ygCIbhk7OiesBsNOjyWjDZBxMvMo9xhGnwKXX1yq4LhAliVlOmoN/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbw875jTxptchQR_nBUAn1D2_gzoRn7JFsA2jg41zR6jOMGTcH6Mhg8ESQhdA2o5FaL3kw/exec';
 
 /* B) UTILITIES */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1635,19 +1640,36 @@ const Geo = {
   async load() {
     let data = null;
     if (isApiConfigured()) { try { data = await API.call('getLocations'); } catch (e) { console.warn(e); } }
-    if (Array.isArray(data) && data.length) this.locations = data.map(r => Array.isArray(r) ? { province: r[0], amphoe: r[1], tambon: r[2], zip: r[3] } : r);
+    if (Array.isArray(data) && data.length) this.locations = data.map(r => Array.isArray(r) ? { province: r[0], amphoe: r[1], tambon: r[2], zip: r[3], moo: r[4] || '', village: r[5] || '' } : r);
     else this.locations = GEO_FALLBACK;
     this.fill('#province', this.uniq(this.locations.map(l => l.province)), 'เลือกจังหวัด');
   },
   fillAmphoe() {
     const p = $('#province').value;
     this.fill('#amphoe', this.uniq(this.locations.filter(l => l.province === p).map(l => l.amphoe)), 'เลือกอำเภอ');
-    this.fill('#tambon', [], 'เลือกตำบล'); $('#zipcode').value = '';
+    this.fill('#tambon', [], 'เลือกตำบล'); $('#zipcode').value = ''; this.fillMoo();
   },
   fillTambon() {
     const p = $('#province').value, a = $('#amphoe').value;
     this.fill('#tambon', this.uniq(this.locations.filter(l => l.province === p && l.amphoe === a).map(l => l.tambon)), 'เลือกตำบล');
-    $('#zipcode').value = '';
+    $('#zipcode').value = ''; this.fillMoo();
+  },
+  mooRows() {
+    const p = $('#province').value, a = $('#amphoe').value, t = $('#tambon').value;
+    return this.locations.filter(l => l.province === p && l.amphoe === a && l.tambon === t && l.moo);
+  },
+  fillMoo() {
+    const rows = this.mooRows(), dl = $('#mooList'), h = $('#mooHint');
+    const moos = this.uniq(rows.map(l => String(l.moo))).sort((x, y) => x - y);
+    dl.innerHTML = moos.map(m => `<option value="${Utils.escape(m)}">หมู่ที่ ${Utils.escape(m)}</option>`).join('');
+    $('#moo').value = ''; $('#village').value = ''; $('#villageList').innerHTML = '';
+    h.textContent = moos.length ? `พบ ${moos.length} หมู่ในตำบลนี้` : ($('#tambon').value ? 'ไม่มีข้อมูลหมู่ในระบบ — พิมพ์เองได้' : '');
+  },
+  pickMoo() {
+    const m = $('#moo').value.replace(/\D/g, '').slice(0, 3); $('#moo').value = m;
+    const vs = this.uniq(this.mooRows().filter(l => String(l.moo) === m && l.village).map(l => l.village));
+    $('#villageList').innerHTML = vs.map(v => `<option value="${Utils.escape(v)}">`).join('');
+    if (vs.length === 1 && !$('#village').value) $('#village').value = vs[0];
   },
   fillZip() {
     const p = $('#province').value, a = $('#amphoe').value, t = $('#tambon').value;
@@ -1746,7 +1768,7 @@ const Wizard = {
   req: { 1: ['prefix', 'firstName', 'lastName', 'idCard', 'phone'], 2: ['province', 'amphoe', 'tambon', 'disasterType', 'incidentDate', 'damageLevel', 'damageDetail'] },
   init() {
     const today = new Date().toISOString().slice(0, 10);
-    $('#birthDate').max = today; $('#incidentDate').max = today;
+    ThaiDate.mount('birthDate', { span: 110 }); ThaiDate.mount('incidentDate', { span: 10 });
     this.bindInputs(); this.render(true);
   },
   caretFor(val, digitsBefore) { if (digitsBefore <= 0) return 0; let n = 0; for (let i = 0; i < val.length; i++) { if (/\d/.test(val[i])) n++; if (n === digitsBefore) return i + 1; } return val.length; },
@@ -1840,7 +1862,7 @@ const Wizard = {
   },
   validate(step) {
     let ok = true, first = null, msg = '';
-    const bad = (el, m) => { el.classList.add('inp-err'); el.classList.remove('animate-shake'); void el.offsetWidth; el.classList.add('animate-shake'); if (!first) { first = el; msg = m; } ok = false; };
+    const bad = (el, m) => { const w = el.type === 'hidden' && document.getElementById(el.id + 'Wrap'); if (w) el = w; el.classList.add('inp-err'); el.classList.remove('animate-shake'); void el.offsetWidth; el.classList.add('animate-shake'); if (!first) { first = el; msg = m; } ok = false; };
     (this.req[step] || []).forEach(id => {
       const el = $('#' + id); if (String(el.value).trim()) return;
       const lab = (($('label[for="' + id + '"]') || {}).textContent || id).replace('*', '').trim();
@@ -1853,7 +1875,7 @@ const Wizard = {
       if (!$('#pdpa').checked) bad($('#pdpaWrap'), 'กรุณายินยอมการใช้ข้อมูลส่วนบุคคล (PDPA)');
     }
     if (step === 3 && Sig.isEmpty()) bad($('#sigCanvas'), 'กรุณาลงลายมือชื่อ');
-    if (!ok) { Haptic.error(); Utils.toast(msg, 'error'); if (first && first.scrollIntoView) first.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (first && first.focus) first.focus({ preventScroll: true }); }
+    if (!ok) { Haptic.error(); Utils.toast(msg, 'error'); if (first && first.scrollIntoView) first.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (first && first.focus && first.tagName) { const f = first.classList.contains('thd') ? first.querySelector('select') : first; f.focus({ preventScroll: true }); } }
     return ok;
   },
   next() { if (!this.validate(this.step)) return; if (this.step < this.total) { this.step++; this.render(); } },
@@ -1864,7 +1886,7 @@ const Wizard = {
       prefix: v('prefix'), firstName: FieldParser.cleanName(v('firstName')), lastName: FieldParser.cleanName(v('lastName')),
       idCard: v('idCard').replace(/\D/g, ''), phone: v('phone'), birthDate: v('birthDate'), age: +v('age') || 0, familySize: +v('familySize') || 1,
       vulnerable: (+v('age') || 0) > 60, pdpaConsent: $('#pdpa').checked,
-      province: v('province'), amphoe: v('amphoe'), tambon: v('tambon'), address: v('address'), zipcode: v('zipcode'),
+      province: v('province'), amphoe: v('amphoe'), tambon: v('tambon'), moo: v('moo').replace(/\D/g, '').slice(0, 3), village: v('village'), address: v('address'), zipcode: v('zipcode'),
       latitude: v('latitude'), longitude: v('longitude'),
       disasterType: v('disasterType'), incidentDate: v('incidentDate'), damageLevel: v('damageLevel'), damageDetail: v('damageDetail'),
       needs: $$('input[name="needs"]:checked').map(c => c.value),
@@ -1893,7 +1915,7 @@ const Wizard = {
     } finally { setLoading(false); }
   },
   reset() {
-    $('#reliefForm').reset(); Uploader.clear(); Sig.clear();
+    $('#reliefForm').reset(); ThaiDate.clear('birthDate'); ThaiDate.clear('incidentDate'); Geo.fillMoo(); Uploader.clear(); Sig.clear();
     ['#vulnBadge', '#estimateBox', '#idCardCheck', '#phoneCheck'].forEach(s => $(s).classList.add('hidden'));
     $('#idCardHint').textContent = ''; this.phoneStatus('');
     $('#familySize').value = 1; $('#geoStatus').textContent = 'ยังไม่ได้ระบุพิกัด';
@@ -1951,12 +1973,16 @@ const QualityAnalyzer = {
 /* 3) MULTI-FRAME CAPTURE */
 const MultiFrameCapture = {
   async captureBurst(video, count = 3, interval = 180) {
-    const vw = video.videoWidth, vh = video.videoHeight, sc = Math.min(1, 1920 / Math.max(vw, vh)), frames = [];
+    const vw = video.videoWidth, vh = video.videoHeight, frames = [];
+    if (!vw || !vh) throw new Error('กล้องยังไม่พร้อม ลองถ่ายใหม่อีกครั้ง');
+    const sc = Math.min(1, 1920 / Math.max(vw, vh));
     for (let i = 0; i < count; i++) {
+      if (!video.videoWidth) break;
       const c = document.createElement('canvas'); c.width = Math.round(vw * sc); c.height = Math.round(vh * sc);
       c.getContext('2d').drawImage(video, 0, 0, c.width, c.height); frames.push(c);
       if (i < count - 1) await delay(interval);
     }
+    if (!frames.length) throw new Error('ไม่ได้ภาพจากกล้อง ลองใหม่อีกครั้ง');
     return this.merge(frames);
   },
   merge(frames) {
@@ -1973,6 +1999,7 @@ const MultiFrameCapture = {
 /* 4) IMAGE PREPROCESSOR */
 const ImagePreprocessor = {
   enhance(canvas) {
+    if (!canvas.width || !canvas.height) throw new Error('ภาพว่างเปล่า ลองถ่ายหรือเลือกรูปใหม่');
     const ctx = canvas.getContext('2d'), img = ctx.getImageData(0, 0, canvas.width, canvas.height), d = img.data, total = d.length / 4;
     const lut = [];
     for (let ch = 0; ch < 3; ch++) {
@@ -1992,6 +2019,7 @@ const ImagePreprocessor = {
 /* 5) ANTI-SPOOF (heuristic: สีฟ้าเด่น + พลังงานความถี่สูงแบบ moiré) */
 const AntiSpoof = {
   check(canvas) {
+    if (!canvas.width || !canvas.height) return { isScreen: false, blueDominance: 0, hfEnergy: 0 };
     const w = 480, h = Math.round(canvas.height * w / canvas.width), c = document.createElement('canvas'); c.width = w; c.height = h;
     const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(canvas, 0, 0, w, h);
     const d = ctx.getImageData(0, 0, w, h).data, n = w * h, g = new Float32Array(n);
@@ -2317,12 +2345,13 @@ const Camera = {
       <label class="lbl">เลขบัตรประชาชน</label><input id="swId" class="inp font-mono" inputmode="numeric" maxlength="17" value="${e(Wizard.fmtID(parsed.id))}"><div id="swIdHint" class="field-hint"></div>
       <label class="lbl" style="margin-top:6px">คำนำหน้า</label><select id="swPrefix" class="inp"><option value="">—</option>${opts}</select>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px"><div><label class="lbl">ชื่อ</label><input id="swFirst" class="inp" value="${e(parsed.firstName)}"></div><div><label class="lbl">นามสกุล</label><input id="swLast" class="inp" value="${e(parsed.lastName)}"></div></div>
-      <label class="lbl" style="margin-top:8px">วันเกิด</label><input id="swBirth" type="date" class="inp" value="${e(parsed.birthDate)}">
+      <label class="lbl" style="margin-top:8px">วันเกิด</label><input id="swBirth" type="hidden" value="${e(parsed.birthDate)}">
       <p style="font-size:12px;opacity:.7;margin-top:10px">โปรดตรวจสอบและแก้ไขให้ตรงกับบัตรก่อนยืนยัน</p></div>`;
     if (!window.Swal) return;
     const res = await Swal.fire({
       title: 'ตรวจสอบข้อมูลจากบัตร', html, width: 560, showCancelButton: true, focusConfirm: false, confirmButtonText: 'ยืนยันและกรอกฟอร์ม', cancelButtonText: 'สแกนใหม่', confirmButtonColor: '#0f766e',
       didOpen: () => {
+        ThaiDate.mount('swBirth', { span: 110 });
         const el = document.getElementById('swId'), hint = document.getElementById('swIdHint');
         const upd = () => { const v = thaiDigits(el.value).replace(/\D/g, '').slice(0, 13); el.value = Wizard.fmtID(v); hint.className = 'field-hint ' + (v.length === 13 ? (ThaiIDValidator.validate(v) ? 'hint-ok' : 'hint-warn') : ''); hint.textContent = !v.length ? '' : v.length < 13 ? `อีก ${13 - v.length} หลัก` : ThaiIDValidator.validate(v) ? '✅ ผ่าน Checksum' : '⚠️ ไม่ผ่าน Checksum'; };
         el.addEventListener('input', upd); upd();
@@ -2340,7 +2369,7 @@ const Camera = {
       if (v.prefix && [...$('#prefix').options].some(o => o.value === v.prefix)) $('#prefix').value = v.prefix;
       if (v.first) $('#firstName').value = FieldParser.cleanName(v.first);
       if (v.last) $('#lastName').value = FieldParser.cleanName(v.last);
-      if (v.birth) { $('#birthDate').value = v.birth; Wizard.calcAge(); }
+      if (v.birth) { $('#birthDate').value = v.birth; ThaiDate.sync('birthDate'); Wizard.calcAge(); }
       Wizard.checkVulnerable();
       $$('#view-citizen .inp-err').forEach(x => x.classList.remove('inp-err'));
       ScanAnalytics.track('confirmed', { id: !!v.id });
@@ -2768,9 +2797,9 @@ const Case = {
       <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="space-y-4">
           <div class="case-sec"><h4 class="font-bold mb-2"><i class="fa-solid fa-user mr-2 text-gov-600"></i>ข้อมูลส่วนบุคคล ${r.vulnerable ? '<span class="warning-pill ml-1"><i class="fa-solid fa-person-cane"></i> กลุ่มเปราะบาง</span>' : ''}</h4>
-            ${row('ชื่อ-นามสกุล', r.name)}${row('เลขบัตร', r.idCardMasked)}${row('โทรศัพท์', r.phone)}${row('วันเกิด / อายุ', (r.birthDate || '-') + ' / ' + r.age + ' ปี')}${row('สมาชิกครัวเรือน', r.familySize + ' คน')}${row('ที่อยู่', [r.address, r.tambon, r.amphoe, r.province, r.zipcode].filter(Boolean).join(' '))}</div>
+            ${row('ชื่อ-นามสกุล', r.name)}${row('เลขบัตร', r.idCardMasked)}${row('โทรศัพท์', r.phone)}${row('วันเกิด / อายุ', thaiIso(r.birthDate) + ' / ' + r.age + ' ปี')}${row('สมาชิกครัวเรือน', r.familySize + ' คน')}${row('ที่อยู่', [r.address, r.moo ? 'หมู่ที่ ' + r.moo : '', r.village, r.tambon, r.amphoe, r.province, r.zipcode].filter(Boolean).join(' '))}</div>
           <div class="case-sec"><h4 class="font-bold mb-2"><i class="fa-solid fa-house-flood-water mr-2 text-gov-600"></i>เหตุการณ์</h4>
-            ${row('ประเภทภัย', r.disasterType)}${row('วันที่เกิดเหตุ', r.incidentDate)}${row('ระดับความเสียหาย', r.damageLevel)}${row('ความต้องการ', r.needs.join(', '))}${row('ประมาณการ', Utils.money(r.estimatedBudget))}
+            ${row('ประเภทภัย', r.disasterType)}${row('วันที่เกิดเหตุ', thaiIso(r.incidentDate))}${row('ระดับความเสียหาย', r.damageLevel)}${row('ความต้องการ', r.needs.join(', '))}${row('ประมาณการ', Utils.money(r.estimatedBudget))}
             <div class="info-row"><span>พิกัด GPS</span><span>${gps}</span></div><p class="text-sm mt-2 p-2 rounded-lg bg-slate-500/10">${e(r.damageDetail || '-')}</p></div>
           <div class="case-sec"><h4 class="font-bold mb-2"><i class="fa-solid fa-signature mr-2 text-gov-600"></i>ลายเซ็น</h4><div id="caseSig" class="bg-white rounded-xl p-2 min-h-[80px] grid place-items-center text-slate-400 text-sm">กำลังโหลด...</div></div>
         </div>
@@ -3272,6 +3301,58 @@ const Views = {
   },
   afterRender(list) { Chips.render(); if (this.tab === 'kanban') Kanban.render(list); }
 };
+
+/* P6) THAI DATE + MOO */
+const thaiIso = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); return m ? `${+m[3]} ${TH_MONTHS[+m[2] - 1]} ${+m[1] + 543}` : (iso || '-'); };
+const ThaiDate = {
+  dim(y, m) { return new Date(y, m, 0).getDate(); },
+  mount(id, opts = {}) {
+    const input = document.getElementById(id); if (!input) return;
+    const old = document.getElementById(id + 'Wrap'); if (old) old.remove();
+    const now = new Date().getFullYear(), span = opts.span || 100;
+    const w = document.createElement('div'); w.className = 'thd'; w.id = id + 'Wrap';
+    const yrs = []; for (let y = now; y >= now - span; y--) yrs.push(y);
+    w.innerHTML =
+      `<select class="inp" data-p="d" aria-label="วัน"><option value="">วัน</option>${Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('')}</select>` +
+      `<select class="inp" data-p="m" aria-label="เดือน"><option value="">เดือน</option>${TH_MONTHS.map((t, i) => `<option value="${i + 1}">${t}</option>`).join('')}</select>` +
+      `<select class="inp" data-p="y" aria-label="ปี พ.ศ."><option value="">พ.ศ.</option>${yrs.map(y => `<option value="${y}">${y + 543}</option>`).join('')}</select>`;
+    input.insertAdjacentElement('afterend', w);
+    const hint = document.createElement('p'); hint.className = 'field-hint text-slate-500'; hint.id = id + 'Hint'; w.insertAdjacentElement('afterend', hint);
+    w.addEventListener('change', e => { e.stopPropagation(); this.update(input); });
+    this.sync(id);
+  },
+  sel(id, p) { return document.querySelector(`#${id}Wrap select[data-p="${p}"]`); },
+  update(input) {
+    const id = input.id, d = this.sel(id, 'd'), m = this.sel(id, 'm'), y = this.sel(id, 'y'), w = document.getElementById(id + 'Wrap'), h = document.getElementById(id + 'Hint');
+    if (m.value && y.value) { const n = this.dim(+y.value, +m.value), cur = +d.value; [...d.options].forEach(o => { if (o.value) o.hidden = o.disabled = +o.value > n; }); if (cur > n) d.value = String(n); }
+    let iso = '';
+    if (d.value && m.value && y.value) {
+      iso = `${y.value}-${String(m.value).padStart(2, '0')}-${String(d.value).padStart(2, '0')}`;
+      if (iso > isoLocal(new Date())) { iso = ''; h.textContent = 'วันที่ต้องไม่เกินวันนี้'; h.className = 'field-hint text-red-500'; }
+      else { h.textContent = thaiIso(iso); h.className = 'field-hint text-green-600'; }
+    } else { h.textContent = ''; }
+    input.value = iso; if (w) w.classList.remove('inp-err');
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  },
+  sync(id) {
+    const input = document.getElementById(id), m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value || '');
+    const d = this.sel(id, 'd'), mo = this.sel(id, 'm'), y = this.sel(id, 'y'); if (!d) return;
+    if (m) {
+      if (![...y.options].some(o => o.value === String(+m[1]))) y.insertAdjacentHTML('beforeend', `<option value="${+m[1]}">${+m[1] + 543}</option>`);
+      y.value = String(+m[1]); mo.value = String(+m[2]); d.value = String(+m[3]);
+      const h = document.getElementById(id + 'Hint'); h.textContent = thaiIso(input.value); h.className = 'field-hint text-green-600';
+    } else { d.value = mo.value = y.value = ''; }
+  },
+  clear(id) { const i = document.getElementById(id); if (!i) return; i.value = ''; this.sync(id); const h = document.getElementById(id + 'Hint'); if (h) h.textContent = ''; }
+};
+(() => {
+  const moo = $('#moo'), vil = $('#village');
+  if (!moo) return;
+  moo.addEventListener('input', e => { e.target.value = thaiDigits(e.target.value).replace(/\D/g, '').slice(0, 3); });
+  moo.addEventListener('change', () => Geo.pickMoo());
+  moo.addEventListener('blur', () => Geo.pickMoo());
+  vil.addEventListener('blur', e => { e.target.value = e.target.value.trim(); });
+})();
 
 /* Q) BOOT */
 (async function boot() {
