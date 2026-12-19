@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
@@ -26,7 +26,7 @@ tailwind.config = {
       },
       fontFamily: {
         sans: ['Sarabun','ui-sans-serif','system-ui','sans-serif'],
-        display: ['Inter','Sarabun','ui-sans-serif','sans-serif']
+        display: ['Prompt','Sarabun','ui-sans-serif','sans-serif']
       },
       keyframes: {
         scanline:{ '0%':{transform:'translateY(-100%)'}, '100%':{transform:'translateY(100%)'} },
@@ -430,6 +430,72 @@ body.hc .glass,body.hc .glass-card{background:#000!important;border:2px solid #f
 .thd{display:grid;grid-template-columns:.8fr 1.6fr 1fr;gap:6px;border-radius:14px}
 .thd select{padding-left:10px;padding-right:22px;min-width:0}
 .thd.inp-err select{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.22)!important}
+/* CIVIC NAVY THEME (Thai Civic & EdTech Vibrant — รูปแบบ A) */
+body.theme-civic{--app-bg:#f1f5f9;--grad-mesh:none;--ar-color:#0ea5e9;--glass-bg:#ffffff;--glass-border:#e2e8f0;font-family:'Sarabun',sans-serif}
+body.theme-civic::before,body.theme-civic::after{display:none}
+body.theme-civic h1,body.theme-civic h2,body.theme-civic h3,body.theme-civic .font-display{font-family:'Prompt','Sarabun',sans-serif}
+body.theme-civic header.glass{background:linear-gradient(90deg,#0f172a,#13203c)!important;border-color:transparent;color:#e2e8f0;position:sticky}
+body.theme-civic header.glass::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;background:linear-gradient(90deg,#2563eb,#ec4899,#10b981,#f59e0b,#8b5cf6)}
+body.theme-civic header .text-slate-500,body.theme-civic header .dark\:text-slate-400{color:#94a3b8}
+body.theme-civic header .icon-btn:hover,body.theme-civic header .nav-btn:hover{background:rgba(56,189,248,.16)}
+body.theme-civic header .nav-btn.active{background:linear-gradient(90deg,#0ea5e9,#22d3ee);color:#fff;box-shadow:0 6px 18px -4px rgba(14,165,233,.6)}
+body.theme-civic .glass-card{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid #e2e8f0;border-top:4px solid #0ea5e9;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+body.theme-civic .bento-chart:nth-of-type(n){border-top-color:#10b981}
+body.theme-civic .bento-chart + .bento-chart{border-top-color:#f59e0b}
+body.theme-civic .admin-sidebar>.glass-card:first-child{background:linear-gradient(180deg,#0f172a,#13203c);border:0;color:#cbd5e1;box-shadow:0 12px 30px -10px rgba(15,23,42,.6)}
+body.theme-civic .admin-sidebar .text-slate-500{color:#94a3b8}
+body.theme-civic .admin-sidebar .sv-btn:hover{background:rgba(255,255,255,.08)}
+body.theme-civic .admin-sidebar .sv-btn.active{background:linear-gradient(90deg,#0ea5e9,#22d3ee);color:#fff;box-shadow:0 8px 20px -6px rgba(14,165,233,.7)}
+body.theme-civic .admin-sidebar .sv-btn .cnt{background:rgba(255,255,255,.14)}
+/* KPI gradient cards */
+body.theme-civic .kpi-card{border:0;color:#fff;border-radius:18px;box-shadow:0 12px 28px -12px rgba(15,23,42,.45)}
+body.theme-civic .kpi-card::before{display:none}
+body.theme-civic .kpi-card::after{content:"";position:absolute;right:-26px;top:-26px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.16);pointer-events:none}
+body.theme-civic .kpi-card.kg-1{background:linear-gradient(135deg,#0ea5e9,#2563eb)}
+body.theme-civic .kpi-card.kg-2{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+body.theme-civic .kpi-card.kg-3{background:linear-gradient(135deg,#10b981,#0d9488)}
+body.theme-civic .kpi-card.kg-4{background:linear-gradient(135deg,#8b5cf6,#d946ef)}
+body.theme-civic .kpi-card .text-slate-500,body.theme-civic .kpi-card [class*="text-slate"]{color:rgba(255,255,255,.88)!important}
+body.theme-civic .kpi-card .kpi-icon{background:rgba(255,255,255,.22)!important}
+body.theme-civic .kpi-card span[class*="bg-"][class*="/15"]{background:rgba(255,255,255,.22)!important;color:#fff!important}
+body.theme-civic .kpi-card .sparkline path{stroke:rgba(255,255,255,.95)!important}
+body.theme-civic .kpi-card .sparkline .area{fill:rgba(255,255,255,.22)!important}
+body.theme-civic .kpi-click::after{color:#fff}
+/* Rainbow header + pastel columns */
+body.theme-civic .data-table thead th{color:#fff;font-weight:700;font-size:12px;letter-spacing:.02em}
+body.theme-civic .data-table thead th:nth-child(1){background:#334155}
+body.theme-civic .data-table thead th:nth-child(2){background:#2563eb}
+body.theme-civic .data-table thead th:nth-child(3){background:#db2777}
+body.theme-civic .data-table thead th:nth-child(4){background:#059669}
+body.theme-civic .data-table thead th:nth-child(5){background:#ea580c}
+body.theme-civic .data-table thead th:nth-child(6){background:#7c3aed}
+body.theme-civic .data-table thead th:nth-child(7){background:#0d9488}
+body.theme-civic .data-table thead th:nth-child(8){background:#d97706}
+body.theme-civic .data-table thead th:nth-child(9){background:#1d4ed8}
+body.theme-civic .data-table thead th:first-child{border-top-left-radius:14px}
+body.theme-civic .data-table thead th:last-child{border-top-right-radius:14px}
+body.theme-civic .data-table tbody td:nth-child(2){background:#eff6ff}
+body.theme-civic .data-table tbody td:nth-child(3){background:#fdf2f8}
+body.theme-civic .data-table tbody td:nth-child(4){background:#ecfdf5}
+body.theme-civic .data-table tbody td:nth-child(5){background:#fff7ed}
+body.theme-civic .data-table tbody td:nth-child(6){background:#f5f3ff}
+body.theme-civic .data-table tbody td:nth-child(7){background:#f0fdfa}
+body.theme-civic .data-table tbody td:nth-child(8){background:#fffbeb}
+body.theme-civic .data-table tbody td:nth-child(9){background:#eff6ff}
+body.theme-civic .data-table tbody tr:hover td{filter:brightness(.97)}
+body.theme-civic .data-table tbody tr.sel td{background:#e0f2fe!important}
+body.theme-civic .data-table td{font-variant-numeric:tabular-nums}
+body.theme-civic .data-table td:nth-child(8){text-align:right;font-weight:700}
+body.theme-civic .data-table thead th:nth-child(8){text-align:right}
+body.theme-civic .btn-gradient,body.theme-civic .btn-primary{background:linear-gradient(90deg,#0ea5e9,#22d3ee)}
+body.theme-civic .inp:focus{border-color:#0ea5e9;box-shadow:0 0 0 4px rgba(14,165,233,.25)}
+body.theme-civic .step-circle.active{background:linear-gradient(135deg,#0ea5e9,#2563eb)}
+body.theme-civic #view-citizen section.rounded-3xl.text-white{background:#13203c!important;background-image:none!important;animation:none!important;box-shadow:0 12px 30px -12px rgba(15,23,42,.55);border-bottom:5px solid transparent;border-image:linear-gradient(90deg,#2563eb,#ec4899,#10b981,#f59e0b,#8b5cf6) 1}
+body.theme-civic #view-citizen section.rounded-3xl.text-white .animate-blob{display:none}
+body.theme-civic #view-citizen section.rounded-3xl.text-white .backdrop-blur{backdrop-filter:none;background:rgba(255,255,255,.12)}
+.cta-scan{animation:none!important}
+body.theme-civic .cta-scan{background:#0ea5e9;box-shadow:0 8px 20px -8px rgba(14,165,233,.6)}
+body.theme-civic .cta-scan:hover{background:#0284c7}
 #printHost{display:none}
 @page{size:A4;margin:14mm}
 @media print{
@@ -849,23 +915,23 @@ body.hc .glass,body.hc .glass-card{background:#000!important;border:2px solid #f
           </div>
         </div>
 
-        <div class="bento-kpi kpi-card glass-card">
+        <div class="bento-kpi kpi-card kg-1 glass-card">
           <div class="flex justify-between items-start"><span class="kpi-icon bg-blue-500"><i class="fa-solid fa-folder-open"></i></span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-600">TOTAL</span></div>
           <p id="kpiTotal" class="text-3xl font-extrabold font-display mt-2">0</p><p class="text-sm text-slate-500">คำร้องทั้งหมด</p>
           <svg class="sparkline" viewBox="0 0 120 34" preserveAspectRatio="none"><defs><linearGradient id="spk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs><path class="area" fill="url(#spk1)"/><path class="line" stroke="#3b82f6"/></svg>
         </div>
-        <div class="bento-kpi kpi-card glass-card threshold-ok" id="kpiPendingCard">
+        <div class="bento-kpi kpi-card kg-2 glass-card threshold-ok" id="kpiPendingCard">
           <span class="kpi-icon bg-amber-500"><i class="fa-solid fa-hourglass-half"></i></span>
           <p id="kpiPending" class="text-3xl font-extrabold font-display mt-2">0</p>
           <p class="text-sm text-slate-500">รออนุมัติ <span id="kpiPendingWarn" class="hidden text-rose-500 font-bold">• เกินเป้า</span></p>
           <svg class="sparkline" viewBox="0 0 120 34" preserveAspectRatio="none"><defs><linearGradient id="spk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></linearGradient></defs><path class="area" fill="url(#spk2)"/><path class="line" stroke="#f59e0b"/></svg>
         </div>
-        <div class="bento-kpi kpi-card glass-card">
+        <div class="bento-kpi kpi-card kg-3 glass-card">
           <span class="kpi-icon bg-emerald-500"><i class="fa-solid fa-circle-check"></i></span>
           <p id="kpiApproved" class="text-3xl font-extrabold font-display mt-2">0</p><p class="text-sm text-slate-500">อนุมัติแล้ว</p>
           <svg class="sparkline" viewBox="0 0 120 34" preserveAspectRatio="none"><defs><linearGradient id="spk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient></defs><path class="area" fill="url(#spk3)"/><path class="line" stroke="#10b981"/></svg>
         </div>
-        <div class="bento-kpi kpi-card glass-card">
+        <div class="bento-kpi kpi-card kg-4 glass-card">
           <span class="kpi-icon bg-violet-500"><i class="fa-solid fa-coins"></i></span>
           <p id="kpiBudget" class="text-2xl xl:text-3xl font-extrabold font-display mt-2">฿0</p><p class="text-sm text-slate-500">งบประมาณที่อนุมัติ</p>
           <svg class="sparkline" viewBox="0 0 120 34" preserveAspectRatio="none"><defs><linearGradient id="spk4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs><path class="area" fill="url(#spk4)"/><path class="line" stroke="#8b5cf6"/></svg>
@@ -1180,7 +1246,7 @@ body.hc .glass,body.hc .glass-card{background:#000!important;border:2px solid #f
 
 <script>
 /* A) CONFIG */
-const API_URL = 'https://script.google.com/macros/s/AKfycbw875jTxptchQR_nBUAn1D2_gzoRn7JFsA2jg41zR6jOMGTcH6Mhg8ESQhdA2o5FaL3kw/exec';
+const API_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
 
 /* B) UTILITIES */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1289,6 +1355,7 @@ document.addEventListener('click', e => {
 
 /* G) THEME */
 const THEMES = [
+  { id:'civic', name:'Civic Navy', icon:'landmark', bg:'linear-gradient(135deg,#0f172a,#0ea5e9)' },
   { id:'light', name:'Light', icon:'sun', bg:'linear-gradient(135deg,#f0fdfa,#99f6e4)' },
   { id:'dark', name:'Dark', icon:'moon', bg:'linear-gradient(135deg,#0f172a,#134e4a)' },
   { id:'ocean', name:'Ocean', icon:'water', bg:'linear-gradient(135deg,#dbeafe,#3b82f6)' },
@@ -1301,13 +1368,13 @@ const Theme = {
   init() {
     $('#themeGrid').innerHTML = THEMES.map(t => `<button data-theme="${t.id}" class="rounded-2xl p-4 text-left border-2 border-transparent hover:scale-[1.03] transition" style="background:${t.bg}"><i class="fa-solid fa-${t.icon} text-xl ${['dark','ocean','forest','sakura'].includes(t.id) ? 'text-white' : 'text-slate-800'}"></i><div class="font-bold mt-2 ${['dark','ocean','forest','sakura'].includes(t.id) ? 'text-white' : 'text-slate-800'}">${t.name}</div></button>`).join('');
     $$('#themeGrid button').forEach(b => b.addEventListener('click', () => { this.apply(b.dataset.theme); this.closeSwitcher(); }));
-    let saved = store.get('theme', null);
-    if (!saved) saved = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    let saved = store.get('theme_v2', null);
+    if (!saved) saved = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'civic';
     this.apply(saved, true);
   },
   applyThemeClasses(name) {
-    document.body.classList.remove('theme-ocean', 'theme-sakura', 'theme-forest', 'theme-royal');
-    if (['ocean', 'sakura', 'forest', 'royal'].includes(name)) document.body.classList.add('theme-' + name);
+    document.body.classList.remove('theme-civic', 'theme-ocean', 'theme-sakura', 'theme-forest', 'theme-royal');
+    if (['civic', 'ocean', 'sakura', 'forest', 'royal'].includes(name)) document.body.classList.add('theme-' + name);
     document.documentElement.classList.toggle('dark', name === 'dark');
     A11y.syncIcon();
   },
@@ -1315,8 +1382,8 @@ const Theme = {
   closeSwitcher() { Modal.close('themeModal'); },
   apply(name, silent) {
     if (!THEMES.some(t => t.id === name)) name = 'light';
-    this.current = name; store.set('theme', name); this.applyThemeClasses(name);
-    const meta = $('meta[name="theme-color"]'); if (meta) meta.content = name === 'dark' ? '#0f172a' : '#0f766e';
+    this.current = name; store.set('theme_v2', name); this.applyThemeClasses(name);
+    const meta = $('meta[name="theme-color"]'); if (meta) meta.content = name === 'dark' || name === 'civic' ? '#0f172a' : '#0f766e';
     if (!silent) { Haptic.light(); Utils.toast('เปลี่ยนธีมเป็น ' + THEMES.find(t => t.id === name).name, 'success'); }
   }
 };
@@ -1324,7 +1391,7 @@ const Theme = {
 /* H) A11Y */
 const A11y = {
   init() { if (store.get('hc') === '1') document.body.classList.add('hc'); },
-  toggleDark() { Theme.apply(document.documentElement.classList.contains('dark') ? 'light' : 'dark'); },
+  toggleDark() { Theme.apply(document.documentElement.classList.contains('dark') ? 'civic' : 'dark'); },
   syncIcon() { const i = $('#darkIcon'); if (i) i.className = 'fa-solid ' + (document.documentElement.classList.contains('dark') ? 'fa-sun' : 'fa-moon'); },
   toggleContrast() {
     const on = document.body.classList.toggle('hc'); store.set('hc', on ? '1' : '0');
@@ -2475,6 +2542,22 @@ const safeHttps = u => (/^https:\/\//i.test(String(u || '')) ? u : '');
 const safeDataImg = u => (/^data:image\/(jpeg|png|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(String(u || '')) ? u : '');
 
 /* A) DASHBOARD */
+const civicLabels = {
+  id: 'civicLabels',
+  afterDatasetsDraw(ch) {
+    const c = ch.ctx, t = ch.config.type; if (t !== 'doughnut' && t !== 'bar') return;
+    const pill = (txt, x, y, bg, fg) => { c.save(); c.font = '700 11px Prompt, Sarabun'; const w = c.measureText(txt).width + 12; c.fillStyle = bg; c.beginPath(); c.roundRect(x - w / 2, y - 10, w, 20, 10); c.fill(); c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, x, y + 1); c.restore(); };
+    ch.data.datasets.forEach((ds, di) => {
+      const meta = ch.getDatasetMeta(di); if (meta.hidden || (t === 'bar' && di > 0)) return;
+      const sum = t === 'doughnut' ? ds.data.reduce((a, b) => a + b, 0) : 0;
+      meta.data.forEach((el, i) => {
+        const v = ds.data[i]; if (!v || (t === 'bar' && meta.data.length > 15)) return;
+        if (t === 'doughnut') { if (ch.data.labels[0] === 'ไม่มีข้อมูล') return; const a = el.getCenterPoint(); pill(`${v} (${Math.round(v * 100 / sum)}%)`, a.x, a.y, '#fff', '#0f172a'); }
+        else pill(String(v), el.x, el.y - 14, '#0f172a', '#fff');
+      });
+    });
+  }
+};
 const Dashboard = {
   rows: [], charts: { trend: null, type: null }, map: null, markers: null, heat: null, timer: null, loading: false, PENDING_TARGET: 20,
   byId(id) { return this.rows.find(r => r.trackingId === id); },
@@ -2580,17 +2663,18 @@ const Dashboard = {
     const dark = document.documentElement.classList.contains('dark') || document.body.classList.contains('hc');
     const txt = dark ? '#cbd5e1' : '#475569', grid = dark ? 'rgba(148,163,184,.15)' : 'rgba(100,116,139,.15)';
     const days = this.series(), tctx = $('#trendChart').getContext('2d'), g = tctx.createLinearGradient(0, 0, 0, 220);
-    g.addColorStop(0, 'rgba(20,184,166,.45)'); g.addColorStop(1, 'rgba(20,184,166,0)');
+    const civ = document.body.classList.contains('theme-civic'), lc = civ ? '16,185,129' : '20,184,166', lh = civ ? '#10b981' : '#14b8a6';
+    g.addColorStop(0, `rgba(${lc},.35)`); g.addColorStop(1, `rgba(${lc},0)`);
     if (this.charts.trend) this.charts.trend.destroy();
-    this.charts.trend = new Chart(tctx, { type: 'line', data: { labels: days.map(d => d.label), datasets: [{ label: 'คำร้อง', data: days.map(d => d.v), borderColor: '#14b8a6', backgroundColor: g, fill: true, tension: .4, pointRadius: 3, pointBackgroundColor: '#14b8a6' }] },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: txt }, grid: { display: false } }, y: { beginAtZero: true, ticks: { color: txt, precision: 0 }, grid: { color: grid } } }, animation: { delay: c => c.dataIndex * 40 } } });
+    this.charts.trend = new Chart(tctx, { type: 'line', data: { labels: days.map(d => d.label), datasets: [{ label: 'คำร้อง', data: days.map(d => d.v), borderColor: lh, borderWidth: civ ? 3 : 2, backgroundColor: g, fill: true, tension: .4, pointRadius: 4, pointBackgroundColor: civ ? '#fff' : lh, pointBorderColor: lh, pointBorderWidth: 2 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: txt }, grid: { display: false } }, y: { beginAtZero: true, ticks: { color: txt, precision: 0 }, grid: { color: civ ? 'rgba(148,163,184,.18)' : grid } } }, animation: { delay: c => c.dataIndex * 40 } } });
     const counts = {}; this.rows.forEach(r => { counts[r.disasterType] = (counts[r.disasterType] || 0) + 1; });
     const labels = Object.keys(counts), data = labels.map(k => counts[k]), total = this.rows.length;
     const palette = ['#14b8a6', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#10b981', '#64748b'];
     const center = { id: 'centerText', afterDraw(ch) { const a = ch.chartArea; if (!a) return; const c = ch.ctx, x = (a.left + a.right) / 2, y = (a.top + a.bottom) / 2; c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = txt; c.font = '800 26px Inter, Sarabun'; c.fillText(String(total), x, y - 6); c.font = '12px Sarabun'; c.globalAlpha = .7; c.fillText('คำร้อง', x, y + 16); c.restore(); } };
     if (this.charts.type) this.charts.type.destroy();
-    this.charts.type = new Chart($('#typeChart').getContext('2d'), { type: 'doughnut', data: { labels: labels.length ? labels : ['ไม่มีข้อมูล'], datasets: [{ data: data.length ? data : [1], backgroundColor: data.length ? labels.map((_, i) => palette[i % palette.length]) : ['rgba(148,163,184,.3)'], borderWidth: 0 }] },
-      options: { responsive: true, maintainAspectRatio: false, cutout: '66%', plugins: { legend: { position: 'right', labels: { color: txt, boxWidth: 12, font: { family: 'Sarabun' } } } } }, plugins: [center] });
+    this.charts.type = new Chart($('#typeChart').getContext('2d'), { type: 'doughnut', data: { labels: labels.length ? labels : ['ไม่มีข้อมูล'], datasets: [{ data: data.length ? data : [1], backgroundColor: data.length ? labels.map((_, i) => palette[i % palette.length]) : ['rgba(148,163,184,.3)'], borderWidth: 3, borderColor: '#fff' }] },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'right', labels: { color: txt, boxWidth: 12, font: { family: 'Sarabun' } } } } }, plugins: [center, civicLabels] });
   },
   pinColor(s) { return s === STATUS.APPROVED ? '#22c55e' : s === STATUS.REJECTED ? '#ef4444' : s === STATUS.REVIEW ? '#3b82f6' : '#f59e0b'; },
   renderMap(fit) {
@@ -3149,8 +3233,8 @@ const Reports = {
     const dark = !light && (document.documentElement.classList.contains('dark') || document.body.classList.contains('hc')), txt = dark ? '#cbd5e1' : '#334155', grid = dark ? 'rgba(148,163,184,.15)' : 'rgba(100,116,139,.2)';
     const time = this.type === 'daily' || this.type === 'weekly', ls = time ? this.cur.tbl.lines.slice(-31) : this.cur.tbl.lines.slice(0, 15);
     if (this.chart) this.chart.destroy();
-    this.chart = new Chart($('#repChart').getContext('2d'), { type: 'bar', data: { labels: ls.map(l => l[0]), datasets: [{ label: this.cur.tbl.head[1], data: ls.map(l => l[1]), backgroundColor: '#14b8a6', borderRadius: 6 }, { label: this.cur.tbl.head[2], data: ls.map(l => l[2]), backgroundColor: '#3b82f6', borderRadius: 6 }] },
-      options: { responsive: true, maintainAspectRatio: false, animation: light ? false : undefined, plugins: { legend: { labels: { color: txt, font: { family: 'Sarabun' } } } }, scales: { x: { ticks: { color: txt, maxRotation: 60 }, grid: { display: false } }, y: { beginAtZero: true, ticks: { color: txt, precision: 0 }, grid: { color: grid } } } } });
+    this.chart = new Chart($('#repChart').getContext('2d'), { type: 'bar', data: { labels: ls.map(l => l[0]), datasets: [{ label: this.cur.tbl.head[1], data: ls.map(l => l[1]), backgroundColor: ['#0ea5e9', '#ec4899', '#10b981', '#f59e0b', '#8b5cf6'], borderRadius: 8 }, { label: this.cur.tbl.head[2], data: ls.map(l => l[2]), backgroundColor: '#3b82f6', borderRadius: 8 }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: light ? false : undefined, plugins: { legend: { labels: { color: txt, font: { family: 'Sarabun' } } } }, scales: { x: { ticks: { color: txt, maxRotation: 60 }, grid: { display: false } }, y: { beginAtZero: true, ticks: { color: txt, precision: 0 }, grid: { color: grid } } } }, plugins: [civicLabels] });
   },
   render() {
     const rs = this.rows(), sum = this.summary(rs), tbl = this.build(rs); this.cur = { rs, sum, tbl };
@@ -3224,7 +3308,7 @@ const CommandCenter = {
     $('#ccSync').textContent = new Date().toLocaleTimeString('th-TH');
     const days = Dashboard.series();
     if (typeof Chart !== 'undefined') {
-      if (!this.chart) this.chart = new Chart($('#ccTrend').getContext('2d'), { type: 'line', data: { labels: days.map(d => d.label), datasets: [{ data: days.map(d => d.v), borderColor: '#2dd4bf', backgroundColor: 'rgba(45,212,191,.2)', fill: true, tension: .4, pointRadius: 2 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#cbd5e1', maxTicksLimit: 7 }, grid: { display: false } }, y: { beginAtZero: true, ticks: { color: '#cbd5e1', precision: 0 }, grid: { color: 'rgba(255,255,255,.08)' } } } } });
+      if (!this.chart) this.chart = new Chart($('#ccTrend').getContext('2d'), { type: 'line', data: { labels: days.map(d => d.label), datasets: [{ data: days.map(d => d.v), borderColor: '#34d399', backgroundColor: 'rgba(52,211,153,.2)', fill: true, tension: .4, pointRadius: 2, pointBackgroundColor: '#34d399' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#cbd5e1', maxTicksLimit: 7 }, grid: { display: false } }, y: { beginAtZero: true, ticks: { color: '#cbd5e1', precision: 0 }, grid: { color: 'rgba(255,255,255,.08)' } } } } });
       else { this.chart.data.labels = days.map(d => d.label); this.chart.data.datasets[0].data = days.map(d => d.v); this.chart.update(); }
     }
     const late = rs.filter(r => r.late).sort((a, b) => b.daysOpen - a.daysOpen);
